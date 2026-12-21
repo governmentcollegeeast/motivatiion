@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171321">
+<meta name="description" content="A little personal reminder, made with love. A new message and a fresh design every day.">
+<title>A little reminder for you ♡</title>
+<style>
+
+      :root {
+        --ink: #fffaf8;
+        --muted: #e5dce8;
+        --line: rgba(255, 255, 255, 0.18);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 34px 22px 60px;
+        color: var(--ink);
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        background: #100f18;
+        background-image:
+          radial-gradient(ellipse at 10% 0%, #30213c, transparent 42%),
+          radial-gradient(ellipse at 90% 100%, #1d2b3d, transparent 42%);
+      }
+      header {
+        max-width: 1100px;
+        margin: 0 auto 32px;
+        text-align: center;
+      }
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #e6bad2;
+      }
+      h1 {
+        font:
+          500 clamp(34px, 6vw, 54px)/1.08 Georgia,
+          serif;
+        letter-spacing: -0.04em;
+        margin: 12px 0;
+      }
+      header p {
+        max-width: 610px;
+        margin: 0 auto;
+        color: #c9c0d1;
+        line-height: 1.65;
+        font-size: 14px;
+      }
+      .grid {
+        max-width: 1100px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+        gap: 22px;
+      }
+      .preview {
+        --bg: #171321;
+        --bg2: #30213c;
+        --accent: #f6a9c7;
+        --accent2: #c3b5ff;
+        position: relative;
+        overflow: hidden;
+        min-height: 360px;
+        padding: 27px 28px 25px;
+        border: 1px solid var(--line);
+        border-radius: 30px;
+        background:
+          radial-gradient(ellipse at 8% 0%, var(--bg2), transparent 55%),
+          linear-gradient(145deg, var(--bg), #090910);
+        box-shadow: 0 18px 55px rgba(0, 0, 0, 0.25);
+        display: flex;
+        flex-direction: column;
+        isolation: isolate;
+      }
+      .preview:before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        width: 210px;
+        height: 210px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 50%;
+        right: -120px;
+        top: -115px;
+        box-shadow:
+          0 0 0 22px rgba(255, 255, 255, 0.025),
+          0 0 0 45px rgba(255, 255, 255, 0.018);
+      }
+      .topline {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 26px;
+      }
+      .dayno,
+      .date {
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #e9dfec;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 99px;
+        padding: 7px 10px;
+        background: rgba(255, 255, 255, 0.05);
+      }
+      .kicker {
+        font-size: 10px;
+        letter-spacing: 0.19em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin: 0 0 13px;
+      }
+      .preview h2 {
+        font:
+          500 clamp(27px, 4vw, 36px)/1.12 Georgia,
+          serif;
+        letter-spacing: -0.035em;
+        margin: 0 0 15px;
+        max-width: 430px;
+      }
+      .message {
+        font:
+          17px/1.58 Georgia,
+          serif;
+        color: var(--muted);
+        margin: 0;
+        white-space: pre-line;
+      }
+      .sign {
+        margin-top: auto;
+        padding-top: 22px;
+        font-size: 12px;
+        color: #fff;
+      }
+      .heart {
+        color: var(--accent);
+        font-size: 19px;
+        margin-top: 8px;
+      }
+      .preview:after {
+        content: "♡";
+        position: absolute;
+        z-index: -1;
+        right: 20px;
+        bottom: 2px;
+        font:
+          100px/1 Georgia,
+          serif;
+        color: var(--accent);
+        opacity: 0.07;
+      }
+      .preview[data-design="editorial"] {
+        border-radius: 4px 30px 4px 30px;
+      }
+      .preview[data-design="aurora"] {
+        border-radius: 44px;
+        background:
+          radial-gradient(ellipse at 20% 5%, var(--bg2), transparent 60%),
+          linear-gradient(135deg, var(--bg), #10101c);
+      }
+      .preview[data-design="petal"] {
+        border-radius: 44px 44px 44px 8px;
+      }
+      .preview[data-design="midnight"] {
+        border: 1px solid var(--accent);
+        background: linear-gradient(145deg, #090b18, var(--bg2));
+      }
+      .preview[data-design="linen"] {
+        border-radius: 12px;
+        background:
+          repeating-linear-gradient(
+            0deg,
+            rgba(255, 255, 255, 0.025) 0 1px,
+            transparent 1px 5px
+          ),
+          linear-gradient(145deg, var(--bg2), var(--bg));
+      }
+      .preview[data-design="orbit"] {
+        border-radius: 80px 20px 80px 20px;
+      }
+      .preview[data-design="velvet"] {
+        border-radius: 24px;
+        box-shadow:
+          inset 0 0 45px rgba(255, 255, 255, 0.07),
+          0 18px 55px rgba(0, 0, 0, 0.25);
+      }
+      .preview[data-design="glass"] {
+        background:
+          linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.16),
+            rgba(255, 255, 255, 0.035)
+          ),
+          var(--bg);
+        backdrop-filter: blur(20px);
+        border-radius: 38px;
+      }
+      .preview[data-design="sunrise"] {
+        border-radius: 8px 42px 8px 42px;
+        background: linear-gradient(155deg, var(--bg2), var(--bg));
+      }
+      .preview[data-design="moon"] {
+        border-radius: 50% 50% 24px 24px/12% 12% 24px 24px;
+      }
+      .preview[data-design="ribbon"] {
+        border-radius: 20px 20px 60px 20px;
+      }
+      .preview[data-design="gallery"] {
+        border: 0;
+        border-left: 3px solid var(--accent);
+        border-radius: 0;
+        background: linear-gradient(145deg, var(--bg2), var(--bg));
+      }
+      .preview[data-design="halo"] {
+        border-radius: 46px;
+        box-shadow:
+          0 0 0 7px rgba(255, 255, 255, 0.025),
+          0 18px 55px rgba(0, 0, 0, 0.25);
+      }
+      .preview[data-design="ink"] {
+        border-radius: 4px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        background: linear-gradient(145deg, #08080d, var(--bg2));
+      }
+      .preview[data-design="bloom"] {
+        border-radius: 55px 10px 55px 10px;
+      }
+      .preview[data-design="starlight"] {
+        border-radius: 25px;
+        background:
+          radial-gradient(circle at 85% 10%, var(--bg2), transparent 45%),
+          var(--bg);
+      }
+      .preview[data-design="silk"] {
+        border-radius: 35px 8px 35px 8px;
+        border-width: 2px;
+      }
+      .preview[data-design="dusk"] {
+        border-radius: 16px 54px 16px 54px;
+        background: linear-gradient(130deg, var(--bg2), var(--bg));
+      }
+      .preview[data-design="confetti"] {
+        border-radius: 28px;
+        background:
+          radial-gradient(
+            circle at 9% 14%,
+            rgba(255, 255, 255, 0.1) 0 2px,
+            transparent 3px
+          ),
+          radial-gradient(
+            circle at 90% 80%,
+            rgba(255, 255, 255, 0.1) 0 3px,
+            transparent 4px
+          ),
+          linear-gradient(145deg, var(--bg2), var(--bg));
+      }
+      .preview[data-design="gold"] {
+        border-radius: 13px;
+        border: 1px solid var(--accent);
+        box-shadow:
+          inset 0 0 0 6px rgba(255, 255, 255, 0.025),
+          0 18px 55px rgba(0, 0, 0, 0.25);
+      }
+      footer {
+        max-width: 1100px;
+        margin: 30px auto 0;
+        text-align: center;
+        color: #aaa0b5;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+      }
+      @media (max-width: 500px) {
+        body {
+          padding: 24px 14px 40px;
+        }
+        .preview {
+          min-height: 340px;
+          padding: 23px;
+        }
+        .topline {
+          margin-bottom: 22px;
+        }
+      }
+    
+body{min-height:100vh;display:grid;place-items:center;padding:22px;background:#100f18;background-image:radial-gradient(ellipse at 10% 0%,#30213c,transparent 42%),radial-gradient(ellipse at 90% 100%,#1d2b3d,transparent 42%)}
+.single-wrap{width:min(100%,590px);position:relative}
+.preview{min-height:610px;padding:clamp(28px,7vw,48px);border-radius:32px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 28px 90px rgba(0,0,0,.38);transition:background .7s,border-radius .7s,border .7s}
+.preview .topline{margin-bottom:36px}
+.preview .dayno,.preview .date{font-size:10px}
+.preview h2{font-size:clamp(35px,7vw,52px);line-height:1.08;margin-bottom:20px}
+.preview .message{font-size:clamp(18px,3.8vw,21px);line-height:1.7;max-width:470px}
+.preview .sign{padding-top:24px;font-size:13px}
+.preview .heart{font-size:22px}
+.daily-intro{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#eee0ee;margin:0 0 26px;display:flex;align-items:center;gap:10px}
+.daily-intro:before{content:"";width:22px;height:1px;background:var(--accent)}
+.countdown-area{border-top:1px solid rgba(255,255,255,.2);margin-top:28px;padding-top:22px}
+.countdown-label{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#e7dce9;margin:0 0 12px}
+.countdown{display:flex;align-items:baseline;gap:9px;font-variant-numeric:tabular-nums}
+.countdown strong{font:500 clamp(27px,6vw,34px)/1 Georgia,serif;color:#fff}
+.countdown span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#e0d4e4;margin-right:5px}
+.why{font-size:12px;line-height:1.65;color:#e5dce8;opacity:.88;margin:13px 0 0;max-width:450px}
+.finished{font-size:14px;line-height:1.6;color:#f4e7f0;margin:0}
+.preview[data-design="editorial"]{border-radius:4px 34px 4px 34px}
+.preview[data-design="aurora"]{border-radius:48px}
+.preview[data-design="petal"]{border-radius:46px 46px 46px 8px}
+.preview[data-design="midnight"]{border:1px solid var(--accent);background:linear-gradient(145deg,#090b18,var(--bg2))}
+.preview[data-design="linen"]{border-radius:12px}
+.preview[data-design="orbit"]{border-radius:90px 24px 90px 24px}
+.preview[data-design="velvet"]{border-radius:26px;box-shadow:inset 0 0 55px rgba(255,255,255,.055),0 28px 90px rgba(0,0,0,.38)}
+.preview[data-design="glass"]{border-radius:38px;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.035)),var(--bg);backdrop-filter:blur(20px)}
+.preview[data-design="sunrise"]{border-radius:8px 48px 8px 48px}
+.preview[data-design="moon"]{border-radius:50% 50% 28px 28px/12% 12% 28px 28px}
+.preview[data-design="ribbon"]{border-radius:22px 22px 70px 22px}
+.preview[data-design="gallery"]{border:0;border-left:3px solid var(--accent);border-radius:0}
+.preview[data-design="halo"]{border-radius:50px;box-shadow:0 0 0 8px rgba(255,255,255,.025),0 28px 90px rgba(0,0,0,.38)}
+.preview[data-design="ink"]{border-radius:4px;border:1px solid rgba(255,255,255,.3);background:linear-gradient(145deg,#08080d,var(--bg2))}
+.preview[data-design="bloom"]{border-radius:60px 12px 60px 12px}
+.preview[data-design="starlight"]{border-radius:28px;background:radial-gradient(circle at 85% 10%,var(--bg2),transparent 45%),var(--bg)}
+.preview[data-design="silk"]{border-radius:38px 8px 38px 8px;border-width:2px}
+.preview[data-design="dusk"]{border-radius:18px 60px 18px 60px}
+.preview[data-design="confetti"]{border-radius:30px}
+.preview[data-design="gold"]{border-radius:14px;border:1px solid var(--accent);box-shadow:inset 0 0 0 7px rgba(255,255,255,.025),0 28px 90px rgba(0,0,0,.38)}
+@media(max-width:520px){body{padding:15px}.preview{min-height:calc(100vh - 30px);padding:26px 23px}.preview .topline{margin-bottom:27px}.countdown-area{margin-top:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+</style>
+</head>
+<body>
+<main class="single-wrap">
+<section class="preview" id="daily-card" aria-live="polite" data-design="editorial">
+  <p class="daily-intro">A little space made just for you ♡</p>
+  <div class="topline">
+    <span class="dayno" id="day-number">DAY 01 / 20</span>
+    <span class="date" id="date-label">21 DECEMBER 2026</span>
+  </div>
+  <p class="kicker" id="tag">Aaj da reminder</p>
+  <h2 id="title">Meri jaan, tension na lo ❤️</h2>
+  <p class="message" id="message">Tusi aaram naal kar loge. Mainu tuhade te poora bharosa hai.</p>
+  <div class="sign" id="signature">Main haan na ❤️</div>
+  <div class="heart" aria-hidden="true">♡</div>
+  <div class="countdown-area" id="countdown-area">
+    <p class="countdown-label" id="countdown-label">Your next little motivation arrives in</p>
+    <div class="countdown" id="countdown">
+      <strong id="hours">00</strong><span>hrs</span>
+      <strong id="minutes">00</strong><span>min</span>
+      <strong id="seconds">00</strong><span>sec</span>
+    </div>
+    <p class="why">I made this little corner so you get a new reminder every day — to believe in yourself, keep going, and remember that I’m always cheering for you. ❤️</p>
+  </div>
+</section>
+</main>
+<script>
+const days = [{"date":"2026-12-21","design":"editorial","colors":["#171321","#30213c","#f6a9c7","#c3b5ff"],"tag":"Aaj da reminder","title":"Meri jaan, tension na lo ❤️","message":"Tusi aaram naal kar loge. Mainu tuhade te poora bharosa hai. Bas ik ik cheez karo, sab kujh ho jauga. always remember mein thnu bhot shaaraa pyaar krda mera baby mera shona kaka","sign":"Main haan na ❤️"},{"date":"2026-12-22","design":"aurora","colors":["#17252b","#21464a","#a7e4d2","#f4c7a1"],"tag":"Thoda jeha yakeen","title":"Bas apne aap te bharosa rakho","message":"Kdi kdi overthink ho janda hai Par honestly tusi jinna sochde ho na, oh ton kite zyada capable ho. Chill karo meri jaan. bhagwan ji sab vdia hi krange meri cutuuu cutuu bby","sign":"I believe in you"},{"date":"2026-12-23","design":"petal","colors":["#241a25","#543044","#f2a6b8","#e9c4a6"],"tag":"One step at a time","title":"Apaan kar lavange yrr","message":"Syllabus nu vekh ke pressure ni laina. Ajj da ajj karo. Apaan dovein milke sab kujh bohot vadiya kar lavange. bas mere te bhrosa rkho mein tuhada hath ni chdn vala","sign":"Tuhade naal haan 🫂"},{"date":"2026-12-24","design":"midnight","colors":["#172033","#293d60","#b6c9ff","#f3d6a0"],"tag":"Ik gall yaad rakhna","title":"Rabb te chhad do thoda ❤️","message":"Apaan kade kise da maada ni kita yrr. Rabb vi sade naal maada ni karega. Mehnat karde raho, baaki sab vdia hi hona.","sign":"Rab rakha 🧿"},{"date":"2026-12-25","design":"linen","colors":["#241b31","#45305c","#e0b7ff","#ffb7d5"],"tag":"A little faith","title":"Tusi kar sakde ho","message":"meinu pta tusi kar loge. Bas apne mind nu calm rakho te jo padhya oh revise karde raho. Meinu tuhade te full trust hai.","sign":"Proud of you already"},{"date":"2026-12-26","design":"orbit","colors":["#1c2520","#344c3c","#b7dfa9","#f0d2a4"],"tag":"No comparison","title":"Har cheez da time hunda bby","message":"bhagwan ji ne jovi likhya hoyega bhot vdia likhya hoyega bhot pyara likhya hoyega thnu vi pta sade nal aaj tk jovi hoya bhot vdia hoya. i love youu and they love us both, together!!","sign":"Easy lo meri jaan"},{"date":"2026-12-27","design":"velvet","colors":["#2a1c25","#5a3545","#ffb7c9","#f3d8a8"],"tag":"Ajj da chhota step","title":"Ik topic hor, bas ❤️","message":"Ajj poora din perfect hona zaroori ni. Bas thoda jeha progress kar lo. Chhoti chhoti mehnat hi agge jaake vadda result dindi hai.","sign":"You got this"},{"date":"2026-12-28","design":"glass","colors":["#17202d","#2b4661","#9dd8e8","#d8c4ff"],"tag":"Rabb te yakeen","title":"Mann da hoya ta vdia vrna hor vdia","message":"Rabb ik raah band karke nahi baithda, bohot raah khol ke rakhda aa. Tusi bas himmat rakho. mein hmesha naal aa mera promise hai you will be very very successfull","sign":"Sab changa hona ❤️"},{"date":"2026-12-29","design":"sunrise","colors":["#2a2019","#59412e","#f0c58f","#f6a9c7"],"tag":"Just saying…","title":"Mainu tuhade te maan aa","message":"Tusi apne goals layi jinni mehnat kar rahe ho na, oh bohot vaddi gall aa. Mainu sachchi tuhade te maan aa. Bas eda hi lagge raho.","sign":"Bhot proud aa 🥹"},{"date":"2026-12-30","design":"moon","colors":["#19252b","#31505a","#a9dce2","#eec4d4"],"tag":"Take care too","title":"Thoda break vi le lena","message":"Padhai zaroori aa par apna khayal rakhna vi. Thoda rest kar lena, paani pee lena te fer fresh mind naal start karna. Sab ho jauga.","sign":"Apna khayal rakhna ❤️"},{"date":"2026-12-31","design":"ribbon","colors":["#20182b","#4c315e","#f1c1e2","#d8c5ff"],"tag":"A new year reminder","title":"Nava saal, ohi yakeen","message":"Nava saal aa reha te mainu poora yakeen aa tusi apne saare dreams poore karoge. CA vi, career vi te mamma papa da maan vi. Apaan kar lavange yrr.","sign":"Always cheering for you"},{"date":"2027-01-01","design":"gallery","colors":["#142322","#28504a","#a8e0c5","#f4c7a1"],"tag":"Day one","title":"2027 tuhade layi vadiya hona","message":"Bas ik gall yaad rakhna, tusi ikalle nahi ho. Jithe vi motivation ghatt hove mainu yaad kar lena. Main tuhade naal haan, har step te.","sign":"Happy new year meri jaan ❤️"},{"date":"2027-01-02","design":"halo","colors":["#251c2b","#56334b","#f2b2c9","#e7c8ff"],"tag":"Accounting · Tomorrow","title":"Kal paper aa, par darna nahi","message":"Jinna kita aa oh te trust rakho. Ajj bas revise karo te mind nu halka rakho. Paper nu calmly attempt karna. Tusi aaram naal kar loge yrr.","sign":"Mainu poora yakeen aa 🫂"},{"date":"2027-01-03","design":"ink","colors":["#1b202c","#3b4962","#c2d2ff","#f5c5aa"],"tag":"Accounting · Exam day","title":"Ajj apna best dena ❤️","message":"Accounting da paper aa meri jaan. Bilkul panic nahi karna. Question dhyaan naal padhna te jo anda oh confidence naal karna. Rabb sab vdia karega. Proud of you!","sign":"All the best bby 🧿"},{"date":"2027-01-04","design":"bloom","colors":["#261c22","#57343b","#f0b1a8","#e9d0a7"],"tag":"Next one · Business Laws","title":"Ik paper ho gaya, hun next","message":"Jo ho gaya oh ho gaya yrr. Hun us baare soch ke apna mood kharab nahi karna. Agge Business Law aa, apaan oh vi vadiya kar lavange.","sign":"Keep going meri jaan"},{"date":"2027-01-05","design":"starlight","colors":["#1e202a","#3e435d","#c5c4f5","#f1c9d5"],"tag":"Business Laws · Exam day","title":"Tusi bohot vadiya karoge","message":"Business Law layi bas calm mind naal jaana. Jo yaad aa oh confidently likhna. Mainu pata aa tusi kar loge. Rabb te bharosa rakho ❤️","sign":"Proud of you always"},{"date":"2027-01-06","design":"silk","colors":["#182523","#315448","#b4e0c6","#e6d3a8"],"tag":"Next one · Quantitative Aptitude","title":"Hun Quant da number aa","message":"Ik ik question practice karo. Jehda aukha lagge ohnu thoda time deo, par apne aap nu weak bilkul na samajhna. Tusi kar sakde ho yrr.","sign":"One more step ❤️"},{"date":"2027-01-07","design":"dusk","colors":["#242034","#49406c","#c9baff","#f1c5d5"],"tag":"Quantitative Aptitude · Exam day","title":"Paper nu paper vang lena","message":"Quantitative Aptitude da paper aa. Calm rehna, time manage karna te pehla oh questions karne jo confidently aunde ne. Best dena, baaki Rabb te chhad do.","sign":"All the best meri jaan 🥹"},{"date":"2027-01-08","design":"confetti","colors":["#282018","#58432f","#e8c18f","#f3a9c8"],"tag":"Business Economics · Tomorrow","title":"Last one, te tusi kar loge","message":"Business Economics di bas ik hor push aa. Tusi ithe tak aa gaye ho, hun apne aap te doubt nahi karna. Kal vi bohot vadiya hona.","sign":"Almost there ❤️"},{"date":"2027-01-09","design":"gold","colors":["#211a2b","#50345e","#e9b9df","#f2d1a3"],"tag":"Business Economics · Exam day","title":"I am so proud of you ❤️","message":"Business Economics vi ho gaya meri jaan. Tusi poori journey ch mehnat kiti aa. Hun thoda relax karo te apne aap nu credit deo. Eh sirf shuruaat aa, agge bohot kujh achieve karna aa. 🥹","sign":"You did it. Love you ❤️"}];
+const timezone = "Asia/Kolkata";
+const dateKey = new Intl.DateTimeFormat("en-CA", {
+  timeZone: timezone, year: "numeric", month: "2-digit", day: "2-digit"
+});
+function todayInIndia() { return dateKey.format(new Date()); }
+
+function renderDay() {
+  const today = todayInIndia();
+  const found = days.findIndex(item => item.date === today);
+  const index = found >= 0 ? found : (today < days[0].date ? 0 : days.length - 1);
+  const item = days[index];
+  const card = document.getElementById("daily-card");
+  const [bg, bg2, accent, accent2] = item.colors;
+  card.style.setProperty("--bg", bg);
+  card.style.setProperty("--bg2", bg2);
+  card.style.setProperty("--accent", accent);
+  card.style.setProperty("--accent2", accent2);
+  card.dataset.design = item.design;
+  document.getElementById("day-number").textContent =
+    `DAY ${String(index + 1).padStart(2, "0")} / ${days.length}`;
+  const date = new Date(item.date + "T12:00:00+05:30");
+  document.getElementById("date-label").textContent =
+    new Intl.DateTimeFormat("en-GB", {
+      timeZone: timezone, day: "numeric", month: "long", year: "numeric"
+    }).format(date).toUpperCase();
+  document.getElementById("tag").textContent = item.tag;
+  document.getElementById("title").textContent = item.title;
+  document.getElementById("message").textContent = item.message;
+  document.getElementById("signature").textContent = item.sign;
+
+  const countdownArea = document.getElementById("countdown-area");
+  if (today > days[days.length - 1].date) {
+    countdownArea.innerHTML = '<p class="finished">All your daily reminders have arrived. I hope every little message reminded you how much I believe in you. ❤️</p>';
+  }
+}
+
+function nextIndiaMidnight() {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: timezone, year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
+  }).formatToParts(new Date());
+  const p = Object.fromEntries(parts.map(part => [part.type, part.value]));
+  // India is UTC+05:30; construct the next local midnight as an absolute instant.
+  return new Date(Date.UTC(+p.year, +p.month - 1, +p.day + 1, 0, 0, 0) - 330 * 60 * 1000);
+}
+
+function updateCountdown() {
+  if (todayInIndia() > days[days.length - 1].date) return;
+  const remaining = Math.max(0, nextIndiaMidnight() - new Date());
+  const total = Math.floor(remaining / 1000);
+  document.getElementById("hours").textContent = String(Math.floor(total / 3600)).padStart(2, "0");
+  document.getElementById("minutes").textContent = String(Math.floor((total % 3600) / 60)).padStart(2, "0");
+  document.getElementById("seconds").textContent = String(total % 60).padStart(2, "0");
+  if (remaining <= 1000) renderDay();
+}
+renderDay();
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
